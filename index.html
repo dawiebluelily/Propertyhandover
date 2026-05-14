@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Blue Lily Property Handover</title>
+
+  <style>
+    :root {
+      --blue: #0f3f68;
+      --dark: #07111f;
+      --grey: #64748b;
+      --light: #f3f6fa;
+      --white: #ffffff;
+      --border: #d6dde8;
+      --text: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #07111f 0%, #0f3f68 55%, #111827 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      background: #07111f;
+      color: #ffffff;
+      padding: 22px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .logo {
+      max-height: 74px;
+      max-width: 180px;
+      object-fit: contain;
+      background: transparent;
+    }
+
+    .fallback-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #0f3f68;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: white;
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: #ffffff;
+    }
+
+    .section-heading {
+      margin: 22px 0 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #07111f;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .section-heading:first-child {
+      margin-top: 0;
+    }
+
+    .sub-heading {
+      margin: 14px 0 10px;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .party-box,
+    .handover-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+      background: #ffffff;
+      color: #111827;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      padding: 10px;
+      background: #f8fafc;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(15, 63, 104, 0.12);
+    }
+
+    .agent-preview {
+      margin-top: 14px;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: none;
+    }
+
+    .agent-name {
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .agent-line {
+      font-size: 13px;
+      color: #334155;
+      margin: 3px 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--grey);
+    }
+
+    .error {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+
+    .success {
+      color: #166534;
+      font-weight: 700;
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding: 10px;
+      }
+
+      .header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .content {
+        padding: 16px;
+      }
+
+      .grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="header">
+      <div id="logoHolder">
+        <img class="logo" src="assets/blue-lily-logo.png" alt="Blue Lily Logo" onerror="showFallbackLogo()">
+      </div>
+      <div>
+        <div class="title">Blue Lily Property Handover</div>
+        <div class="subtitle">Complete the handover details, select the agent, then generate the PDF.</div>
+      </div>
+    </div>
+
+    <form id="pdfForm" method="POST" enctype="multipart/form-data" target="_blank">
+      <input type="hidden" id="payloadInput" name="payload">
+
+      <div class="content">
+        <div class="card">
+          <div class="section-heading">Agent Information</div>
+
+          <div class="field">
+            <label for="agentSelect">Select Agent</label>
+            <select id="agentSelect" onchange="showAgentPreview()">
+              <option value="">Loading agents...</option>
+            </select>
+          </div>
+
+          <div id="agentPreview" class="agent-preview"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-heading">Property Handover Details</div>
+
+          <div class="sub-heading">Property Details</div>
+          <div class="grid">
+            <div class="field full">
+              <label for="property_address">Address</label>
+              <textarea id="property_address" data-field-key="property_address"></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="full_property_details">Full Property Details</label>
+              <textarea id="full_property_details" data-field-key="full_property_details"></textarea>
+            </div>
+          </div>
+
+          <div class="section-heading">Parties</div>
+          <div class="grid">
+            <div class="party-box">
+              <div class="sub-heading">Seller</div>
+              <div class="grid">
+                <div class="field full">
+                  <label for="seller_name">Name</label>
+                  <input type="text" id="seller_name" data-field-key="seller_name">
+                </div>
+                <div class="field full">
+                  <label for="seller_phone">Phone Number</label>
+                  <input type="tel" id="seller_phone" data-field-key="seller_phone">
+                </div>
+                <div class="field full">
+                  <label for="seller_email">Email Address</label>
+                  <input type="email" id="seller_email" data-field-key="seller_email">
+                </div>
+              </div>
+            </div>
+
+            <div class="party-box">
+              <div class="sub-heading">Buyer</div>
+              <div class="grid">
+                <div class="field full">
+                  <label for="buyer_name">Name</label>
+                  <input type="text" id="buyer_name" data-field-key="buyer_name">
+                </div>
+                <div class="field full">
+                  <label for="buyer_phone">Phone Number</label>
+                  <input type="tel" id="buyer_phone" data-field-key="buyer_phone">
+                </div>
+                <div class="field full">
+                  <label for="buyer_email">Email Address</label>
+                  <input type="email" id="buyer_email" data-field-key="buyer_email">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">Checklist</div>
+          <div class="grid">
+            <div class="handover-box">
+              <div class="sub-heading">Keys</div>
+              <div class="grid">
+                <div class="field full">
+                  <label for="keys_sets">How many sets?</label>
+                  <input type="number" id="keys_sets" data-field-key="keys_sets" min="0">
+                </div>
+                <div class="field full">
+                  <label for="keys_checked_handed_over">Checked and handed over?</label>
+                  <select id="keys_checked_handed_over" data-field-key="keys_checked_handed_over">
+                    <option value="">Select</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                    <option>N/A</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="handover-box">
+              <div class="sub-heading">Remotes</div>
+              <div class="grid">
+                <div class="field full">
+                  <label for="remotes_sets">How many sets?</label>
+                  <input type="number" id="remotes_sets" data-field-key="remotes_sets" min="0">
+                </div>
+                <div class="field full">
+                  <label for="remotes_checked_handed_over">Checked and handed over?</label>
+                  <select id="remotes_checked_handed_over" data-field-key="remotes_checked_handed_over">
+                    <option value="">Select</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                    <option>N/A</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">Other Handover Items</div>
+
+          <div class="sub-heading">Rates and Taxes</div>
+          <div class="grid">
+            <div class="field full">
+              <label for="rates_taxes_details">Details / Notes</label>
+              <textarea id="rates_taxes_details" data-field-key="rates_taxes_details"></textarea>
+            </div>
+          </div>
+
+          <div class="sub-heading">Levies</div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="levies_contact_person">Contact Person</label>
+              <input type="text" id="levies_contact_person" data-field-key="levies_contact_person">
+            </div>
+            <div class="field">
+              <label for="levies_contact_number">Contact Number</label>
+              <input type="tel" id="levies_contact_number" data-field-key="levies_contact_number">
+            </div>
+            <div class="field">
+              <label for="levies_contact_email">Contact Email</label>
+              <input type="email" id="levies_contact_email" data-field-key="levies_contact_email">
+            </div>
+          </div>
+
+          <div class="sub-heading">Water if not with City Council</div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="water_contact_person">Contact Person</label>
+              <input type="text" id="water_contact_person" data-field-key="water_contact_person">
+            </div>
+            <div class="field">
+              <label for="water_contact_number">Contact Number</label>
+              <input type="tel" id="water_contact_number" data-field-key="water_contact_number">
+            </div>
+            <div class="field">
+              <label for="water_contact_email">Contact Email</label>
+              <input type="email" id="water_contact_email" data-field-key="water_contact_email">
+            </div>
+          </div>
+
+          <div class="sub-heading">Electricity if not with City Council</div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="electricity_contact_person">Contact Person</label>
+              <input type="text" id="electricity_contact_person" data-field-key="electricity_contact_person">
+            </div>
+            <div class="field">
+              <label for="electricity_contact_number">Contact Number</label>
+              <input type="tel" id="electricity_contact_number" data-field-key="electricity_contact_number">
+            </div>
+            <div class="field">
+              <label for="electricity_contact_email">Contact Email</label>
+              <input type="email" id="electricity_contact_email" data-field-key="electricity_contact_email">
+            </div>
+          </div>
+
+          <div class="sub-heading">Access Gate if Applicable</div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="access_gate_contact_person">Contact Person</label>
+              <input type="text" id="access_gate_contact_person" data-field-key="access_gate_contact_person">
+            </div>
+            <div class="field">
+              <label for="access_gate_contact_number">Contact Number</label>
+              <input type="tel" id="access_gate_contact_number" data-field-key="access_gate_contact_number">
+            </div>
+            <div class="field">
+              <label for="access_gate_contact_email">Contact Email</label>
+              <input type="email" id="access_gate_contact_email" data-field-key="access_gate_contact_email">
+            </div>
+          </div>
+
+          <div class="sub-heading">Documents</div>
+          <div class="grid">
+            <div class="field">
+              <label for="body_corporate_hoa_rules_file">Body Corporate or HOA Rules</label>
+              <input type="file" id="body_corporate_hoa_rules_file" name="body_corporate_hoa_rules_file">
+            </div>
+
+            <div class="field">
+              <label for="rental_agreement_file">Rental Agreement</label>
+              <input type="file" id="rental_agreement_file" name="rental_agreement_file">
+            </div>
+          </div>
+
+          <div class="sub-heading">Deposit with Interest Earned if Applicable</div>
+          <div class="grid">
+            <div class="field">
+              <label for="deposit_interest_applicable">Applicable?</label>
+              <select id="deposit_interest_applicable" data-field-key="deposit_interest_applicable">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>N/A</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="deposit_discussed">Has been discussed?</label>
+              <select id="deposit_discussed" data-field-key="deposit_discussed">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>N/A</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sub-heading">Internet Service Provider</div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="internet_provider_name">Provider / Contact Person</label>
+              <input type="text" id="internet_provider_name" data-field-key="internet_provider_name">
+            </div>
+            <div class="field">
+              <label for="internet_contact_number">Contact Number</label>
+              <input type="tel" id="internet_contact_number" data-field-key="internet_contact_number">
+            </div>
+            <div class="field">
+              <label for="internet_contact_email">Contact Email</label>
+              <input type="email" id="internet_contact_email" data-field-key="internet_contact_email">
+            </div>
+          </div>
+
+          <div class="sub-heading">Furniture Handover</div>
+          <div class="grid">
+            <div class="field">
+              <label for="inventory_list_file">Inventory List</label>
+              <input type="file" id="inventory_list_file" name="inventory_list_file">
+            </div>
+
+            <div class="field">
+              <label for="inventory_checked_approved">Checked and approved?</label>
+              <select id="inventory_checked_approved" data-field-key="inventory_checked_approved">
+                <option value="">Select</option>
+                <option>Yes</option>
+                <option>No</option>
+                <option>N/A</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="notes">Notes</label>
+              <textarea id="notes" data-field-key="notes"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="primary" onclick="savePdf()">Generate PDF</button>
+          <button type="button" class="secondary" onclick="clearForm()">Clear Form</button>
+        </div>
+
+        <div id="status" class="status"></div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyUmw5T-qempzQa53-6RpZBqp1lFPURF5uUA4ams5o_WoSBKrI8TCstqpQSTUbs_c0C/exec';
+
+    let APP_DATA = {
+      agents: []
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      loadAppData();
+    });
+
+    function loadAppData() {
+      setStatus('Loading agent details...');
+
+      window.handleBlueLilyData = function (data) {
+        APP_DATA = data || { agents: [] };
+        renderAgents();
+        setStatus('');
+      };
+
+      const script = document.createElement('script');
+      script.src = SCRIPT_URL + '?action=data&callback=handleBlueLilyData&v=' + Date.now();
+      script.onerror = function () {
+        setStatus('Could not load agent data. Check your Apps Script deployment link.', true);
+      };
+
+      document.body.appendChild(script);
+    }
+
+    function showFallbackLogo() {
+      document.getElementById('logoHolder').innerHTML = '<div class="fallback-logo">BL</div>';
+    }
+
+    function renderAgents() {
+      const select = document.getElementById('agentSelect');
+
+      if (!APP_DATA.agents || APP_DATA.agents.length === 0) {
+        select.innerHTML = '<option value="">No agents found</option>';
+        return;
+      }
+
+      let html = '<option value="">Select an agent</option>';
+
+      APP_DATA.agents.forEach(function (agent) {
+        html += '<option value="' + escapeHtml(agent.id) + '">' + escapeHtml(agent.displayName || 'Unnamed Agent') + '</option>';
+      });
+
+      select.innerHTML = html;
+    }
+
+    function showAgentPreview() {
+      const preview = document.getElementById('agentPreview');
+      const agent = getSelectedAgent();
+
+      if (!agent) {
+        preview.style.display = 'none';
+        preview.innerHTML = '';
+        return;
+      }
+
+      preview.style.display = 'block';
+      preview.innerHTML = `
+        <div class="agent-name">${escapeHtml(agent.displayName || '')}</div>
+        <div class="agent-line"><strong>Name:</strong> ${escapeHtml(agent.name || '')}</div>
+        <div class="agent-line"><strong>Surname:</strong> ${escapeHtml(agent.surname || '')}</div>
+        <div class="agent-line"><strong>FFC:</strong> ${escapeHtml(agent.ffc || '')}</div>
+        <div class="agent-line"><strong>Number:</strong> ${escapeHtml(agent.number || '')}</div>
+        <div class="agent-line"><strong>Email:</strong> ${escapeHtml(agent.email || '')}</div>
+      `;
+    }
+
+    function getSelectedAgent() {
+      const selectedId = document.getElementById('agentSelect').value;
+
+      if (!selectedId) return null;
+
+      return APP_DATA.agents.find(agent => String(agent.id) === String(selectedId)) || null;
+    }
+
+    function collectFormData() {
+      const data = {};
+      const fields = document.querySelectorAll('[data-field-key]');
+
+      fields.forEach(function (input) {
+        data[input.getAttribute('data-field-key')] = input.value || '';
+      });
+
+      return data;
+    }
+
+    function savePdf() {
+      const agent = getSelectedAgent();
+
+      if (!SCRIPT_URL || SCRIPT_URL === 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+        setStatus('Please add your Apps Script Web App URL inside index.html.', true);
+        return;
+      }
+
+      if (!agent) {
+        setStatus('Please select an agent before generating the PDF.', true);
+        return;
+      }
+
+      const payload = {
+        agentId: agent.id,
+        formData: collectFormData()
+      };
+
+      const form = document.getElementById('pdfForm');
+      const payloadInput = document.getElementById('payloadInput');
+
+      payloadInput.value = JSON.stringify(payload);
+      form.action = SCRIPT_URL;
+      form.submit();
+
+      setStatus('PDF request sent. A new tab will download the PDF.', false, true);
+    }
+
+    function clearForm() {
+      const fields = document.querySelectorAll('[data-field-key]');
+
+      fields.forEach(function (input) {
+        input.value = '';
+      });
+
+      document.querySelectorAll('input[type="file"]').forEach(function (input) {
+        input.value = '';
+      });
+
+      document.getElementById('agentSelect').value = '';
+      showAgentPreview();
+      setStatus('');
+    }
+
+    function setStatus(message, isError, isSuccess) {
+      const el = document.getElementById('status');
+      el.className = 'status';
+
+      if (isError) el.classList.add('error');
+      if (isSuccess) el.classList.add('success');
+
+      el.textContent = message || '';
+    }
+
+    function escapeHtml(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
