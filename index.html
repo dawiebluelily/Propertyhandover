@@ -49,8 +49,8 @@
     }
 
     .logo {
-      max-height: 74px;
-      max-width: 180px;
+      max-height: 78px;
+      max-width: 190px;
       object-fit: contain;
       background: transparent;
     }
@@ -280,7 +280,7 @@
       </div>
       <div>
         <div class="title">Blue Lily Property Handover</div>
-        <div class="subtitle">Complete the handover details, select the agent, then generate the PDF.</div>
+        <div class="subtitle">Complete the handover, generate the PDF, save to Drive and download automatically.</div>
       </div>
     </div>
 
@@ -672,7 +672,7 @@
       form.action = SCRIPT_URL;
       form.submit();
 
-      setStatus('PDF request sent. A new tab will download the PDF.', false, true);
+      setStatus('PDF request sent. A new tab will say PDF Downloaded.', false, true);
     }
 
     function clearForm() {
